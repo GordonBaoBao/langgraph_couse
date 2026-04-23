@@ -1,7 +1,6 @@
 from operator import add
 from typing import TypedDict, Annotated
 
-from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.constants import START, END
 from langgraph.graph.state import StateGraph
 from langchain.chat_models import init_chat_model
@@ -22,8 +21,6 @@ def basic_node(state:MyState)->dict:
     result = deepseek_model.invoke(state["message"])
     return {"message":[result]}
 
-
-from langgraph.checkpoint.redis import RedisSaver
 
 import CustomSaver
 with CustomSaver.MySQLSaver.from_conn_string("host=localhost;port=3306;user=root;password=123456;db=langgraph") as checkpointer:

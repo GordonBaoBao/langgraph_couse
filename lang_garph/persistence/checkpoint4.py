@@ -1,7 +1,6 @@
 from operator import add
 from typing import TypedDict, Annotated
 
-from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.checkpoint.redis import RedisSaver
 from langgraph.constants import START, END
 from langgraph.graph.state import StateGraph
